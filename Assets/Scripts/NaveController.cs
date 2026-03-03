@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 public partial class NaveController : MonoBehaviour
 {
     [Header("Configuración de Movimiento")]
@@ -17,8 +18,10 @@ public partial class NaveController : MonoBehaviour
     public GameObject powerUpIcon;           // Icono del PowerUp
     public TMPro.TextMeshProUGUI powerUpTimer; // Texto del temporizador
     private Camera cam;
-    
+    public Image lifeBar;
+    public int vidas;
     private float mitadAncho;
+    SpriteRenderer spriteRenderer;
     
     private Vector2 direccion = Vector2.zero;
     
@@ -26,7 +29,7 @@ public partial class NaveController : MonoBehaviour
     {
         cam = Camera.main;
         audioSource = GetComponent<AudioSource>();
-        
+        spriteRenderer = GetComponent<SpriteRenderer>();
         SpriteRenderer sr = GetComponent<SpriteRenderer>();
         if (sr != null)
             mitadAncho = sr.bounds.extents.x;
@@ -144,4 +147,64 @@ public void ActivateDoubleShot(float duration)
 {
     StartCoroutine(DoubleShotRoutine(duration));
 }
+ public void quitarVida(int vida)
+    {
+        vidas -= vida;
+
+        StartCoroutine(damageFlash());
+        switch (vidas)
+        {
+            case 2:
+                lifeBar.color = Color.orange;
+                break;
+            case 1:
+                lifeBar.color = Color.red;
+                break;
+            default:
+                Destroy(gameObject);
+                Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                SceneManager.LoadScene("GameOverScene");
+                break;
+
+        }
+        lifeBar.fillAmount = (float)vidas / 3;
+    }
+public void AumentarVida(int vida)
+    {
+        vidas += vida;
+        StartCoroutine(brillarVerde());
+           
+        switch (vidas)
+        {
+            case 4:
+                ScoreManager.instance.AddScore(100);
+                vidas = 3;
+                break;
+            case 3:
+                lifeBar.color = Color.green;
+                break;
+            case 2:
+                lifeBar.color = Color.orange;
+                break;
+            case 1:
+                lifeBar.color = Color.red;
+                break;
+        }
+        lifeBar.fillAmount = (float)vidas / 3;
+    }
+
+    IEnumerator brillarVerde()
+    {
+            spriteRenderer.material.color = Color.green;
+            yield return new WaitForSeconds(0.2f);
+            spriteRenderer.material.color = Color.white;
+    }
+    
+    IEnumerator damageFlash()
+    {
+        spriteRenderer.material.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        spriteRenderer.material.color = Color.white;
+    }
+
 }

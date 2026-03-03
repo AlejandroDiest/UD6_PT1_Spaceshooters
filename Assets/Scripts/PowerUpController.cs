@@ -5,6 +5,7 @@ public class PowerUpDoubleShotController : MonoBehaviour
 {
     public float velocidad = 3f; 
     public float duracionPowerUp = 5f; 
+    
 
     void Update()
     {
@@ -22,10 +23,15 @@ public class PowerUpDoubleShotController : MonoBehaviour
         if (collision.gameObject.CompareTag("player"))
         {
             NaveController nave = collision.gameObject.GetComponent<NaveController>();
-
-            if (nave != null)
+            if (gameObject.CompareTag("doubleshot") && nave != null)
             {
                 nave.ActivateDoubleShot(duracionPowerUp);
+
+                Destroy(gameObject);
+            }
+            if (gameObject.CompareTag("vida") && nave != null)
+            {
+                nave.AumentarVida(1);
 
                 Destroy(gameObject);
             }

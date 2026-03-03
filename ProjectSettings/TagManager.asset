@@ -7,6 +7,11 @@ TagManager:
   - misil
   - enemy
   - player
+  - misilEnemigo
+  - marciano01
+  - nave
+  - vida
+  - doubleshot
   layers:
   - Default
   - TransparentFX

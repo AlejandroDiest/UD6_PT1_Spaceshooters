@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class EnemigoController : MonoBehaviour
 {
@@ -25,6 +26,7 @@ public class EnemigoController : MonoBehaviour
         
         if (viewportPos.y < -0.1f)
         {
+            ScoreManager.instance.RemoveScore(10);
             Destroy(gameObject);
         }
     }

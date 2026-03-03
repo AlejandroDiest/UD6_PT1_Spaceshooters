@@ -4,6 +4,7 @@ public class EnemySpawner : MonoBehaviour
 {
     [Header("Configuración del Spawner")]
     public GameObject enemyPrefab;
+    public GameObject enemyDisparoPrefab;
     public float interval = 2f; 
     
     private Camera cam;
@@ -32,6 +33,16 @@ public class EnemySpawner : MonoBehaviour
         float randomX = Random.Range(limiteXMin, limiteXMax);
         Vector3 spawnPosition = new Vector3(randomX, transform.position.y, 0);
         
-        Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+        int random = Random.Range(0, 2);
+
+            if (random == 0)
+            {
+                Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+            }
+            else
+            {
+                Instantiate(enemyDisparoPrefab, spawnPosition, Quaternion.identity);
+            }
+
     }
 }

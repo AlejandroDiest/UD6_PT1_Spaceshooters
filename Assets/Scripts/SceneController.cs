@@ -19,4 +19,8 @@ public class SceneController : MonoBehaviour
     {
         SceneManager.LoadScene("StartScene");
     }
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 }
