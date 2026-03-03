@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - misil
+  - enemy
+  - player
   layers:
   - Default
   - TransparentFX
@@ -43,6 +46,9 @@ TagManager:
     locked: 0
   - name: nave
     uniqueID: 1000879807
+    locked: 0
+  - name: enemigos
+    uniqueID: 2039591417
     locked: 0
   m_RenderingLayers:
   - Default
